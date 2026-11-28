@@ -7,7 +7,7 @@ argument-hint: <UC-ID, FR-ID, or subsystem>  (for example /implement UC-EVA-subm
 
 Take the use case named in `$ARGUMENTS` (for example `UC-EVA-submit-evaluation`), or the non-use-case FR or subsystem named there (see the next section), from its **design-of-record** to working, tested code in a pull request. This is the second of two build stages. The use case is the contract, its business rules and cited `FR-*` are the acceptance criteria, the glossary fixes the vocabulary, and **the design is how you build it**.
 
-**Precondition: a merged design.** Confirm `docs/design/<area>.md` is on `main` and covers this use case: its *Realizes* line lists the `UC-*`, and its row in `docs/traceability.md` reads `📐 Designed`, or its Design cell contains `(redesign pending)`. **If there is no merged design, stop and tell the developer to run `/design <UC-ID>` first.** Do not design inside the build.
+**Precondition: something approved to build.** Confirm `docs/design/<area>.md` is on `main` and its *Realizes* line lists the `UC-*`, and that the row in `docs/traceability.md` reads `📐 Designed` or its Design cell contains `(redesign pending)`. The *Realizes* line alone is not enough: an as-built design describes code that already exists and has nothing to build. A row still reading `(spec ahead)` has no design for its change yet. **In either case, or with no merged design, stop and tell the developer to run `/design <UC-ID>` first.** Do not design inside the build.
 
 **Precondition: a fresh session.** The build reads the merged design, not the conversation that produced it. If this session already holds the `/design` conversation or unrelated work, ask the developer to run `/clear` and start again. Anything the documents do not answer is a gap in the design: ask, then fix `docs/design/<area>.md` on this branch and name the change under Reviewer focus.
 
@@ -35,7 +35,7 @@ The design was approved at its pull request, so there is no second approval of t
 4. **The vocabulary** in `docs/requirements/project-glossary.md`. Use its terms in identifiers and UI text.
 5. **The architecture-of-record**, `docs/design/architectural-design.md`: the containers and this area's component, and **section 8 (Crosscutting Concepts) in full**, 8.1 Security and every 8.2 rule (error handling, time, and the rest). Where existing code breaks a convention, follow the convention, not the code, and note the drift for the pull request.
 6. **The team's charter** (`CLAUDE.md` or `AGENTS.md`), including the list of things the agent must not do. Two of them hold everywhere: **no dependency is added until a person confirms it exists and is the one we meant**, and never remove the `Co-Authored-By` trailer from a commit.
-7. **The row** in `docs/traceability.md`, and **the existing code** the design points at. **A redesign** is a row whose Design cell contains `(redesign pending)`: its entry in the design's `## Pending redesign` section lists what changes, and you build that delta, not the area from scratch.
+7. **The row** in `docs/traceability.md`, and **the existing code** the design points at. **A redesign** is a row whose Design cell contains `(redesign pending)`, whichever `/design` mode wrote it (redesign, refactor, or legacy + change): its entry in the design's `## Pending redesign` section lists what changes, and you build that delta, not the area from scratch.
 
 **If the design disagrees with the specification or the code, say so now,** before building on the contradiction.
 
@@ -75,9 +75,9 @@ Inside each commit, follow the project's conventions and the design. Keep the ch
 
 ## Phase 5: trace it back
 
-Update the row in `docs/traceability.md`: **Build** to `🟡 In progress` or `✅ Built`, and **Verify** from the tests that exist (`✅ Verified` only if they cover the main flow and every extension and pass; `🟡 Partial`, naming the gap in the Tests cell; `🔎 None` if nothing tests it). Fill Code and Tests, noting which extensions each test covers. Built but untested reads `✅ Built` and `🔎 None`; that honesty is the point.
+Update the row in `docs/traceability.md` by section 3's table. Set **Build** from the code alone, `🟡 In progress` or `✅ Built` (a refactor leaves it as it was), and **Verify** independently from the tests (`✅ Verified` only if they cover the main flow and every extension and pass; `🟡 Partial`, naming the gap in the Tests cell; `🔎 None` if nothing tests it). Built but untested reads `✅ Built` and `🔎 None`; that honesty is the point. Fill Code, and fill Tests by the matrix's convention: the test classes, then the extensions they cover (`EvaluationServiceTest; 1a 1b 4a; 1c untested`), and `Hand-checked:` for a check made by hand.
 
-For a redesign, also delete this use case's or FR's entry from the design's `## Pending redesign` section (and the section, once it is empty) and the row's `(redesign pending)` marker; Build and Verify are then set from the tests as above.
+For a redesign, also delete this use case's or FR's entry from the design's `## Pending redesign` section (and the section, once it is empty) and the row's `(redesign pending)` marker, then set Build from the code and Verify from the tests as above.
 
 If the build showed the use case or a rule to be wrong or incomplete, say so and propose the specification edit.
 
