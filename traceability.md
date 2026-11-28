@@ -106,7 +106,7 @@ _Worked example, from Project Pulse, which numbers its releases from its own tag
 
 | Use case or FR | Build | Verify | Release | Design | Code | Tests |
 |---|---|---|---|---|---|---|
-| `UC-EVA-submit-evaluation` | ✅ Built | ✅ Verified | `≤ v1.5.0` | `legacy` | `EvaluationController.addPeerEvaluation`, `SubmitTeamsEvaluations.vue` | `EvaluationServiceTest`, `EvaluationIntegrationTest`; 1a 1b 1c 4a |
+| `UC-EVA-submit-evaluation` | ✅ Built | 🟡 Partial | `≤ v1.5.0` | `legacy` | `EvaluationController.addPeerEvaluation`, `SubmitTeamsEvaluations.vue` | `EvaluationServiceTest`, `EvaluationIntegrationTest`; 1a 1b 1c, and 4a for a criterion rated twice; 4a for a skipped criterion untested |
 | `UC-NOT-remind-non-submitters` | 📐 Designed |  | `v1.6.0` | `design/not.md` |  |  |
 | `FR-NOT-weekly-reminder` | 🟡 In progress | 🟡 Partial | `v1.6.0` | `design/not.md (redesign pending)` | `WeeklyReminderScheduler` (predates the amended requirement) | `WeeklyReminderSchedulerTest` (asserts the old requirement; the amended one is untested) |
 | `UC-AI-critique` | ❌ Not started |  | `v1.8.0` |  |  |  |
