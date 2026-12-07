@@ -9,6 +9,8 @@
 
 _**What this file is.** Your script going in, your meeting record coming out. Copy it once per meeting into `docs/requirements/` as `client-interview-YYYY-MM-DD.md` and commit it the same day._
 
+_**Your repository is public, so this file is too.** Name people by role ("operations manager"), never by name, and keep contact details out. Anything the client shows you or asks you to keep private goes in the team's Drive, not here; record only that it exists and where it is._
+
 _**How to use it.** Each section says what it is for, what it is worth in minutes, and whether it must happen in this meeting. The example questions are written for a different domain (technical recruiting) on purpose, so you cannot use them unchanged. Rewrite them in your client's words before you walk in, and write the answers underneath in **their** words rather than yours._
 
 _**Work it with your agent.** Give it your one-page brief, this file **including these instructions**, and a role: "You are an experienced business analyst preparing for a first client interview. Using the question types in this guide, write the version of each question that fits this client's domain, and list every acronym in the brief you would want defined before the meeting." Then do the part it cannot: pick which of its questions are worth your client's limited hour. **Sort by what it costs you to stay wrong**, not by what is easy to ask. Anything you could answer by reading a document is not worth a client minute._
@@ -36,7 +38,7 @@ This is about order, not silence. Some clients want to think out loud with you, 
 |---|---|
 | **Date** | _[YYYY-MM-DD]_ |
 | **Time and location** | _[Where, and in person or remote]_ |
-| **Client participants** | _[Name, role. Everyone, including whoever only listened.]_ |
+| **Client participants** | _[Role only, never a name. Everyone, including whoever only listened.]_ |
 | **Team participants** | _[Name (lead), Name (scribe), Name (observer), ...]_ |
 | **Recording** | _[Asked? Granted or declined]_ |
 | **Photos of screens or forms** | _[Asked? Granted or declined]_ |
@@ -216,7 +218,7 @@ _**Never skip. 4 min.** Unglamorous, and where teams lose two weeks._
 - [ ] **Next meeting on the calendar** before anyone stands up. Not "we will be in touch". _[Date, time, place:]_
 - [ ] **Cadence agreed:** how often, roughly how long, and in person or remote. This course expects meetings **in person, on campus** where your client can travel; if they are outside DFW, agree the tool and who sends the link. _[Cadence:]_
 - [ ] **Contact channel and how fast they reply.** _[Channel, turnaround:]_
-- [ ] **Who to contact between meetings**, including when this person is away. _[Name, contact:]_
+- [ ] **Who to contact between meetings**, including when this person is away. _[Role here; the name and contact details go in the team's Drive:]_
 - [ ] **Copies requested** of every artifact you were shown. _[What, and who is sending it:]_
 - [ ] **Introductions requested** to anyone named in sections 8 and 12. _[Who:]_
 - [ ] **Say what happens next**, in one sentence, so they know what to expect and when.
@@ -249,7 +251,7 @@ _[The observer's section, and the one that evaporates fastest. Two participants 
 
 ## Open questions
 
-_[Everything you could not answer, and everything they answered with "I would have to check". Copy each into [OPEN-ISSUES.md](OPEN-ISSUES.md) as an `OI-*` with the person who can answer it, then sort them before the next meeting by what it costs you to stay wrong.]_
+_[Everything you could not answer, and everything they answered with "I would have to check". Copy each into [OPEN-ISSUES.md](OPEN-ISSUES.md) as an `OI-*` with the role of the person who can answer it, then sort them before the next meeting by what it costs you to stay wrong.]_
 
 ---
 
