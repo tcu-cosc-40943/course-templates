@@ -58,6 +58,7 @@ Work on a branch, never on `main`, and **commit in steps a reviewer can read, cu
 - **A security rule or a schema migration goes in a commit of its own,** so the reviewer sees it alone.
 - **Each commit carries the tests for what it adds** and passes them, run as targeted tests, not the full suite.
 - **A small use case with no trunk** is one commit and no pause, except that a security rule or migration still goes alone.
+- **A problem the design does not cover is checked against the sibling features before you propose a fix.** If the build turns up a gap (for example, a refused save that throws away what the user typed), first read how the features that do the same thing handle it. If they all behave the same way, match them and list the gap under Reviewer focus as one follow-up that covers every feature it touches. Propose a fix in this use case alone only when this use case is the odd one out.
 
 Keep the change to this use case: a rename, a tidier method, or a convention fixed elsewhere is listed under Reviewer focus as a follow-up, not made. **Keep the design honest:** if the build forced a change from the design, update `docs/design/<area>.md` to describe what was built.
 
