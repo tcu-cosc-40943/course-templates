@@ -2,7 +2,7 @@
 
 Requirements, design, and traceability templates, plus an agent charter and three commands, for teams that build software with a coding agent. The order is always the same: **the specification first, then the design, then the code**, and a person reviews each step.
 
-They were written for COSC 40943, the software engineering and senior design course at TCU. Use them in any course or project. The [method](https://washingtonwei.github.io/cosc-40943/method/) explains the thinking behind them. **If you are taking COSC 40943,** the [schedule](https://washingtonwei.github.io/cosc-40943/schedule/) says when each document is due.
+They were written for COSC 40943, the software engineering and senior design course at TCU. Use them in any course or project. The [method](https://washingtonwei.github.io/cosc-40943/method/) explains the thinking behind them, and [our paper](#cite-this-work) reports on the course they come from. **If you are taking COSC 40943,** the [schedule](https://washingtonwei.github.io/cosc-40943/schedule/) says when each document is due.
 
 ## Set up
 
@@ -218,6 +218,23 @@ Structure and identifier conventions come from [Project Pulse's own `docs/requir
 ## Corrections
 
 If an instruction is wrong or unclear, open an issue. These templates get fixed as people use them.
+
+## Cite this work
+
+If these templates help your course, project, or research, please cite the paper:
+
+> B. Wei and H. Nguyen, "Redesigning a Software Engineering Course Around Coding Agents: An Experience Report," in *Proceedings of the IEEE/ACM 49th International Conference on Software Engineering: Software Engineering Education and Training ([ICSE-SEET '27](https://conf.researchr.org/track/icse-2027/icse-2027-software-engineering-education-and-training--seet-))*, Dublin, Ireland, 2027, to appear.
+
+```bibtex
+@inproceedings{wei2027redesigning,
+  author    = {Wei, Bingyang and Nguyen, Hiep},
+  title     = {Redesigning a Software Engineering Course Around Coding Agents: An Experience Report},
+  booktitle = {Proceedings of the IEEE/ACM 49th International Conference on Software Engineering: Software Engineering Education and Training (ICSE-SEET '27)},
+  address   = {Dublin, Ireland},
+  year      = {2027},
+  note      = {To appear}
+}
+```
 
 ## License
 
