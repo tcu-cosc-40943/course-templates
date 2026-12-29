@@ -21,13 +21,12 @@ _**One document per area, not per use case.** Your area gains use cases over the
 
 _**How much to write.** Pin down what a wrong guess would break: a requirement, a business rule, a quality attribute, or the contract between two parts of your team. Leave the rest for the agent to derive while it builds: variable names, field types, exact JSON, column lengths. When you are unsure, ask which side of that line a detail falls on, not whether it is interesting._
 
-_**Write it in this order.** Each step is one person's or one pair's work, and the order is the point:_
+_**Write it in this order.** Each step is one person's or one pair's work. **To practice, sketch the main scenario on paper or a whiteboard before you open the agent.** You do not need to commit the sketch; it gives you something of your own to compare with the agent's draft._
 
-1. _**Sketch it yourselves first.** Before you open the agent, draw the main success scenario's sequence diagram and write the API contract rows by hand, from the use case and your architecture-of-record. Twenty minutes, on paper or in this file._
-2. _**Have the agent draft it.** Give the agent this template, the use case, the business rules it cites, your architecture-of-record's section 8 (Crosscutting Concepts), and the relevant existing code, and ask for a draft of this document. Use plan mode, so it proposes before it writes._
-3. _**Compare the two.** Where the agent's draft differs from your sketch, decide which is right and why. What it found that you missed goes in; what you knew that it could not have known is the context your specification is missing, so fix the specification too._
-4. _**Run the questions test** (the last section) and fix what it finds._
-5. _**Open a pull request.** A teammate who did not write it reviews and approves it. Nobody starts an implementation branch from this design until it is merged._
+1. _**Have the agent draft it.** Give the agent this template, the use case, the business rules it cites, your architecture-of-record's section 8 (Crosscutting Concepts), and the relevant existing code, and ask for a draft of this document. Use plan mode, so it proposes before it writes._
+2. _**Review the draft.** Question each key decision, and compare the draft with your sketch if you made one. What the agent found that you missed goes in; what you knew that it could not have known is the context your specification is missing, so fix the specification too._
+3. _**Run the questions test** (the last section) and fix what it finds._
+4. _**Open a pull request.** A teammate who did not write it reviews and approves it. Nobody starts an implementation branch from this design until it is merged._
 
 ---
 
@@ -185,7 +184,7 @@ _[What this design could not settle and who can, and what could go wrong that yo
 
 ## Working this document with your agent
 
-_[Delegate: drafting the diagrams from your sketch and the use case; listing the existing files a class should extend; filling the contract rows' request and response fields; proposing the test row for each extension; drafting the rejected alternative for a decision you have already made; checking that every identifier this document cites exists in the document that owns it._
+_[Delegate: drafting the diagrams from the use case; listing the existing files a class should extend; filling the contract rows' request and response fields; proposing the test row for each extension; drafting the rejected alternative for a decision you have already made; checking that every identifier this document cites exists in the document that owns it._
 
 _Keep human: which side of the "would a wrong guess break something" line each detail falls on; every key decision; and the approval, which is a teammate's review of the pull request, not the drafter's own reading._
 

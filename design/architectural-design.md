@@ -7,15 +7,15 @@
 
 ---
 
-_**How to use this template.** Instructions appear in italic square brackets. Fill in underneath them and leave them in place until the document is stable. Every section says which checkpoint it is due at. A section that is not due yet stays as it is; do not fill it with guesses to make the document look finished._
+_**How to use this template.** Instructions appear in italic square brackets. Fill in underneath them and leave them in place until the document is stable. Every section says when to write it. A section whose time has not come stays as it is; do not fill it with guesses to make the document look finished._
 
-_**What this document is.** Your system's **architecture-of-record**: the one map of the whole system, every use case area, every component, every external system, and the few decisions that are expensive to change later. It is **breadth-complete and depth-shallow**. Every part of the system is named, and nothing is designed further than its responsibility. How one use case works inside its component is a design-of-record, which comes in week 7, one per use case area, and it is written against real code._
+_**What this document is.** Your system's **architecture-of-record**: the one map of the whole system, every use case area, every component, every external system, and the few decisions that are expensive to change later. It is **breadth-complete and depth-shallow**. Every part of the system is named, and nothing is designed further than its responsibility. How one use case works inside its component is a design-of-record, which comes next, one per use case area, and it is written against real code._
 
 _**What it is not.** A second copy of your requirements. The specification says what the system must do and how well; this document says how the system is shaped to do it. It **cites** `UC-*`, `CO-*`, `SEC-*`, `PER-*` and the rest by identifier and never restates them. A threshold that appears here and nowhere in the specification is a requirement hiding in the wrong document._
 
 _**The test for what belongs here.** Decide now what is hard to reverse, affects the whole system, and is forced by a quality attribute or a constraint: how many deployables, where the data lives, how users sign in, which external systems you depend on. Leave to per-area design what is local and cheap to change: class names, endpoint shapes, table columns._
 
-_**Structure.** The sections follow **arc42** (Starke and Hruschka), with **C4** diagrams (Simon Brown) for context and containers, written as mermaid so they diff in git. All twelve arc42 sections are here in arc42's order, numbering, and titles. The three subsections whose content another document already owns (the requirements overview, the stakeholders, and the quality requirements overview) are kept as one-line links to that document, so the numbering matches arc42's and nothing is written twice. arc42 orders sections by topic, not by when you write them, so Checkpoint 1 covers sections 1–5, 8, and 9, and sections 6 and 7 come later. The full worked example is Project Pulse's [architecture-of-record](https://github.com/Washingtonwei/project-pulse/blob/main/docs/design/architectural-design.md); read it for the shape, then write your own, because your client's quality attributes are not Project Pulse's.]_
+_**Structure.** The sections follow **arc42** (Starke and Hruschka), with **C4** diagrams (Simon Brown) for context and containers, written as mermaid so they diff in git. All twelve arc42 sections are here in arc42's order, numbering, and titles. The three subsections whose content another document already owns (the requirements overview, the stakeholders, and the quality requirements overview) are kept as one-line links to that document, so the numbering matches arc42's and nothing is written twice. arc42 orders sections by topic, not by when you write them, so your first version covers sections 1–5, 8, and 9, and sections 6 and 7 come later. The full worked example is Project Pulse's [architecture-of-record](https://github.com/Washingtonwei/project-pulse/blob/main/docs/design/architectural-design.md); read it for the shape, then write your own, because your client's quality attributes are not Project Pulse's.]_
 
 ## Identifiers
 
@@ -34,13 +34,13 @@ _[These are slugs, like every other identifier in your project, so an inserted d
 
 | Version | Date | Author | Change |
 |---|---|---|---|
-| 0.1 | | | Initial draft for Checkpoint 1 |
+| 0.1 | | | First version |
 
 ---
 
 ## 1. Introduction and Goals
 
-_Due: Checkpoint 1._
+_When: your first version._
 
 ### 1.1 Requirements overview
 
@@ -66,7 +66,7 @@ _[Your stakeholders are profiled in section 3.1 of [vision and scope](../require
 
 ## 2. Architecture Constraints
 
-_Due: Checkpoint 1._
+_When: your first version._
 
 _[The constraints the architecture has to honor. They are already written as `CO-*` in section 2.4 of your specification, and `OE-*` in section 2.3; **list the identifiers here, do not restate them.** Add one sentence only where a constraint narrows an architectural choice in a way that is not obvious from its text._
 
@@ -74,7 +74,7 @@ _Your technology stack is a constraint only if something external fixes it: the 
 
 ## 3. Context and Scope
 
-_Due: Checkpoint 1._
+_When: your first version._
 
 _[One C4 context diagram: your system as a single box, every kind of user, and **every external system** it talks to (email, payment, an identity provider, a client database, an LLM, a file store). An external system discovered halfway through the build is a schedule risk you could have seen at the start._
 
@@ -108,7 +108,7 @@ C4Context
 
 ## 4. Solution Strategy
 
-_Due: Checkpoint 1._
+_When: your first version._
 
 _[Three to five bullets: the few moves that shape everything else. arc42 suggests four kinds: the technology you build on, how the system is divided at the top level, how the quality goals in section 1.2 are met, and any organizational choice that shapes the code (who maintains what, what you buy instead of build)._
 
@@ -122,7 +122,7 @@ _Example:]_
 
 ## 5. Building Block View
 
-_Due: Checkpoint 1. This section is most of what your TA checks._
+_When: your first version. This section is most of what a reviewer checks._
 
 ### 5.1 Containers
 
@@ -168,9 +168,9 @@ _The system is one application, one database and one file store because one pers
 
 _[One row per use case area in your [use cases](../requirements/use-cases.md), taken from the area column of [traceability.md](../traceability.md) section 1, plus one row per **cross-cutting component** that no single area owns (authentication, notifications, file handling, an integration with an external system). A use case area with no row is a part of your system with no home; a component with no area and no cross-cutting reason is one nobody asked for._
 
-_**Responsibility** is one sentence, what the component owns, not how it works. **Depends on** names other components and external systems, never classes. **Status** is `provisional` until the component has been built through at least one use case, and `proven` after that. At Checkpoint 1 every row is `provisional`; Checkpoint 2 turns at least one to `proven`._
+_**Responsibility** is one sentence, what the component owns, not how it works. **Depends on** names other components and external systems, never classes. **Status** is `provisional` until the component has been built through at least one use case, and `proven` after that. In your first version every row is `provisional`; your proving slice, the first use case you build end to end, turns at least one to `proven`._
 
-_Project Pulse's component tables also name each component's package. They can because its code exists; yours does not yet, so a row here is a name and a responsibility, and packages come with the design-of-record in week 7._
+_Project Pulse's component tables also name each component's package. They can because its code exists; yours does not yet, so a row here is a name and a responsibility, and packages come with the design-of-record._
 
 _Example:]_
 
@@ -183,17 +183,17 @@ _Example:]_
 | _(cross-cutting)_ | _Identity_ | _Signs a user in and maps them to a role_ | _none_ | _proven_ |
 | _(cross-cutting)_ | _Notification_ | _Sends every email the system sends_ | _Gmail_ | _proven_ |
 
-_[Check before Checkpoint 1: every area in your use case file appears in the first column, and every external system in section 3 appears in some Depends on cell.]_
+_[Check before you merge your first version: every area in your use case file appears in the first column, and every external system in section 3 appears in some Depends on cell.]_
 
 ## 6. Runtime View
 
-_Due: Checkpoint 2. [One sequence diagram, for the use case your proving slice builds, from the user's action through every container and external system it touches. Leave this section empty until the slice exists; a sequence diagram of code nobody has written describes a guess._
+_When: your proving slice runs. [One sequence diagram, for the use case your proving slice builds, from the user's action through every container and external system it touches. Leave this section empty until the slice exists; a sequence diagram of code nobody has written describes a guess._
 
 _Draw it as a mermaid `sequenceDiagram`, and name the participants exactly as the containers in section 5.1 name them. If the use case calls an external system, show what happens when that system fails or does not answer; arc42 counts error scenarios among the most useful runtime views. Under the diagram, a sentence or two on anything a reader would not guess from it. Cite the use case by its `UC-*` identifier; do not restate its steps.]_
 
 ## 7. Deployment View
 
-_Due: Checkpoint 3. [Filled in once your pipeline exists, after week 11. Three things:_
+_When: your pipeline exists. [Three things:_
 
 - _**Where each container runs.** Every container in section 5.1 is mapped to the host, service, or device it runs on, in each environment you have (at least development and production). A table is enough; a diagram helps once there are more than two hosts._
 - _**How a change gets there.** From a merged pull request to production: what builds it, what tests it, and where it is released first._
@@ -203,11 +203,11 @@ _Section 4.5 of [vision and scope](../requirements/vision-and-scope.md) says who
 
 ## 8. Crosscutting Concepts
 
-_[arc42 leaves this section an open list of concepts. This template fixes its first entry, 8.1 Security, because Checkpoint 1 asks for the trust boundary; 8.2 holds every other concept.]_
+_[arc42 leaves this section an open list of concepts. This template fixes its first entry, 8.1 Security, because your first version needs the trust boundary; 8.2 holds every other concept.]_
 
 ### 8.1 Security
 
-_Due: named at Checkpoint 1, detailed at Checkpoint 2._
+_When: named in your first version, detailed with your proving slice._
 
 _[Four short paragraphs. The last three each cite the `SEC-*` requirement they answer:_
 
@@ -220,7 +220,7 @@ _Secrets (passwords, API keys, connection strings) never appear in this document
 
 ### 8.2 Other concepts
 
-_Due: Checkpoint 1, a subsection for every concept in the table below; then kept current, adding the file that shows each rule once code exists and a new concept whenever one appears. [Anything every component must do the same way. Your agent starts every session with no memory of the last, so a convention that is not written here gets reinvented each time. Write every concept now, while each is still cheap to choose; the last column says when a missing one would start to hurt._
+_When: your first version, a subsection for every concept in the table below; then kept current, adding the file that shows each rule once code exists and a new concept whenever one appears. [Anything every component must do the same way. Your agent starts every session with no memory of the last, so a convention that is not written here gets reinvented each time. Write every concept now, while each is still cheap to choose; the last column says when a missing one would start to hurt._
 
 _One short subsection each: the rule in one sentence, why, and the file that shows it done right once one exists. Put the one-line instruction in your charter too, citing this subsection, because the charter is what your agent always reads. Project Pulse's Crosscutting Concepts section is a worked example; its headings differ from this template's.]_
 
@@ -246,7 +246,7 @@ _Examples, from Project Pulse:_
 
 ## 9. Architecture Decisions
 
-_Due: the table and one decision at Checkpoint 1; more as they are made._
+_When: the table and one decision in your first version; more as they are made._
 
 ### 9.1 Architecturally significant requirements
 
@@ -262,7 +262,7 @@ _List three to six, ranked by importance to your client times difficulty to achi
 
 ### 9.2 Key decisions
 
-_[One entry per key decision (`KD-*`), in the form below; it is what the wider industry calls an architecture decision record (ADR). Checkpoint 1 requires exactly one: **`KD-deployment-shape`**, whether your system ships as one deployable or several, and why. Every team makes this decision, and it is where over-engineering usually shows up first. Add others when you make them; do not invent them to fill the section._
+_[One entry per key decision (`KD-*`), in the form below; it is what the wider industry calls an architecture decision record (ADR). Your first version needs exactly one: **`KD-deployment-shape`**, whether your system ships as one deployable or several, and why. Every team makes this decision, and it is where over-engineering usually shows up first. Add others when you make them; do not invent them to fill the section._
 
 _A decision without a **rejected alternative** is not a decision, it is a description. Name what you did not do and why not, so the next person does not redo the argument._
 
@@ -286,7 +286,7 @@ _[Section 9 of your [specification](../requirements/software-requirements-specif
 
 ### 10.2 Quality scenarios
 
-_Due: one scenario at Checkpoint 2; one per top-ranked requirement in section 9.1 by Checkpoint 3._
+_When: one scenario with your proving slice; then one per top-ranked requirement in section 9.1._
 
 _[A quality attribute says how good; a scenario says how you will know. Each one is: a **source** does a **stimulus** in an **environment**, the system gives a **response**, and a **measure** tells you it worked. The measure cites the specification's attribute for its number; it never introduces one._
 
@@ -298,7 +298,7 @@ _**Verified by** names the test, or the repeatable manual check, that shows the 
 
 ## 11. Risks and Technical Debt
 
-_Due: Checkpoint 2, kept current after._
+_When: with your proving slice, kept current after._
 
 _[**Technical** risks and debt only. Business risks are `RI-*` in [vision and scope](../requirements/vision-and-scope.md); do not copy them here. Project risks, such as a teammate dropping the course, belong in neither document. Seed this list from the technical `RI-*` items and from any [OPEN-ISSUES.md](../requirements/OPEN-ISSUES.md) entry whose answer could change the architecture._
 

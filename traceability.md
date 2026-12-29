@@ -11,9 +11,9 @@ _**How to use this template.** Instructions appear in italic square brackets. Fi
 
 _**What this file is.** The map of your project, from the reason something exists to the thing that does it. Every other document owns its own contents; this one owns the **links between them**, so nobody has to restate anything to find out what connects to what._
 
-_**Why it exists before any code does.** The question it answers in week 4 is "did we specify everything we promised, and nothing we did not?" The question it answers in week 12 is "this broke, what was it supposed to do, and who asked for it?" Those are the same question, and the file that answers the second one is the file you started in week 4. Starting it later means reconstructing links from memory, which is the same work done worse._
+_**Why it exists before any code does.** The question it answers early is "did we specify everything we promised, and nothing we did not?" The question it answers late is "this broke, what was it supposed to do, and who asked for it?" Those are the same question, and the file that answers the second one is the file you started with your first use cases. Starting it later means reconstructing links from memory, which is the same work done worse._
 
-_**It grows.** Week 4 fills in the first two tables. Week 8 adds the third, which links each use case to its design, code, and tests and carries your release plan._
+_**It grows.** The first two tables are filled in with your requirements. The third starts before you build, and links each use case to its design, code, and tests and carries your release plan._
 
 _**Run the checks by hand this week.** Each table below ends with its checks. They are cheap, and they fail loudly. Hand the whole file to your agent and ask it to run them, then verify what it tells you, because a check reported as passing by the thing that also wrote the table is not evidence._
 
@@ -61,15 +61,15 @@ _Worked example, from Project Pulse:]_
 
 ---
 
-## 3. Use case to design, code, and test (week 8)
+## 3. Use case to design, code, and test
 
-_[In week 8 the spine extends past the use case: **business objective → feature → use case area → use case → design → code → test.** This table has one row per use case, plus one row per non-use-case FR (`FR-<AREA>-<slug>`) that needs building. Add a row the day a use case is written, not the day it is built._
+_[Before you build, the spine extends past the use case: **business objective → feature → use case area → use case → design → code → test.** This table has one row per use case, plus one row per non-use-case FR (`FR-<AREA>-<slug>`) that needs building. Add a row the day a use case is written, not the day it is built._
 
 _**Build** and **Verify** are two separate states, so that a use case which is built but untested stays visibly unverified rather than being absorbed into a single "done":_
 
 - _Build: `❌ Not started`, `📐 Designed` (its design pull request merged), `🟡 In progress` (partly built, or redesigned with a behavior change not yet built, its Design cell then containing `(redesign pending)`), `✅ Built`. It follows the code and says nothing about tests._
 - _Verify: `✅ Verified` (tests cover the main flow and every extension, and pass), `🟡 Partial` (the Tests cell names the gap), `🔎 None`, or left blank while there is nothing built to verify. It follows the tests and says nothing about the code._
-- _Design: blank (not designed, not built), `legacy` (built before your team designed anything, with no design-of-record yet: code you inherited, or code written before week 7), `design/<area>.md` (the design-of-record), or `design/architectural-design.md#…` (machinery designed in the architecture-of-record's section 8, such as authentication). Two markers follow the base value:_
+- _Design: blank (not designed, not built), `legacy` (built before your team designed anything, with no design-of-record yet: code you inherited, or code written before then), `design/<area>.md` (the design-of-record), or `design/architectural-design.md#…` (machinery designed in the architecture-of-record's section 8, such as authentication). Two markers follow the base value:_
   - _`(spec ahead)`: a specification pull request changed the row's behavior, and no design has caught up yet (`design/eva.md (spec ahead)`, `legacy (spec ahead)`)._
   - _`(redesign pending)`: an approved redesign the code does not match yet. Its delta is the row's entry in the design's `## Pending redesign` section, and `/implement` clears the marker._
 - _Tests: the test classes that verify the row, then which extensions they cover: `EvaluationServiceTest, EvaluationIntegrationTest; 1a 1b 4a; 1c untested`. A check made by hand is noted as `Hand-checked: 1c, 2026-11-21`. Method-level detail belongs in the design's test list and in the code, not here._
@@ -100,7 +100,7 @@ _What each pull request writes to the row:_
 
 _A specification change can also go in the design pull request as its first commit, and then the row skips `(spec ahead)`. Two rules sit behind the table. A row never claims less code than exists, so an as-built design leaves Build alone. And a redesign that changes behavior lowers Build and Verify, because the code no longer does what the approved design says. Worked examples of each workflow are in this repository's [README](https://github.com/tcu-cosc-40943/course-templates#five-workflows-one-matrix)._
 
-_**Release** is your **release plan**: the release the row's code ships in. It tracks the build only; a shipped row with missing tests keeps its Release, and the gap shows in Verify. Use `v0.1.0` (the proving slice, Checkpoint 2), `v0.2.0` (Checkpoint 3), `v1.0.0` (the December MVP), `Spring`, or `Out`. Every row has one by Checkpoint 2; an empty cell is work nobody planned. Place rows by risk first, then by what your client needs first, then by dependency, and change a Release cell only by pull request, saying why. Your client's agreement on scope by feature stays in vision and scope's MVP Scope section; this column carries it down to use cases. How to forecast from it: [Requirements Traceability](https://washingtonwei.github.io/cosc-40943/modules/traceability/#47-from-estimates-to-a-release-plan)._
+_**Release** is your **release plan**: the release the row's code ships in. It tracks the build only; a shipped row with missing tests keeps its Release, and the gap shows in Verify. Use `v0.1.0` (your first working slice), `v0.2.0` (the next release), `v1.0.0` (your MVP), a name for whatever comes after it (such as `Spring`), or `Out`. Every row has one by the time your first slice works; an empty cell is work nobody planned. Place rows by risk first, then by what your client needs first, then by dependency, and change a Release cell only by pull request, saying why. Your client's agreement on scope by feature stays in vision and scope's MVP Scope section; this column carries it down to use cases. How to forecast from it: [Requirements Traceability](https://washingtonwei.github.io/cosc-40943/modules/traceability/#47-from-estimates-to-a-release-plan)._
 
 _Worked example, from Project Pulse, which numbers its releases from its own tags:]_
 

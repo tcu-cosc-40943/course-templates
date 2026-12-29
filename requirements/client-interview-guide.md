@@ -67,7 +67,7 @@ Most first meetings run 60 to 90 minutes. Budget for the short one.
 
 ## 1. Get to know your client
 
-_**Must ask. 5 min.** Not small talk. Whose problem is this, how much of the domain lives only in this person's head, and how much of their own time do they have for you? A client fitting this around a full job answers email slowly, and you want to know that in week 3 rather than week 9._
+_**Must ask. 5 min.** Not small talk. Whose problem is this, how much of the domain lives only in this person's head, and how much of their own time do they have for you? A client fitting this around a full job answers email slowly, and you want to know that at the start rather than halfway through._
 
 _Adapt: Tell me about being an HR manager. How did you choose that line of work? What do you most and least like about it? How does this project fit alongside the rest of your work?_
 
@@ -123,7 +123,7 @@ _Adapt: What is the most frustrating part? Walk me through the last time it went
 
 **What they said:**
 
-**Rules heard (candidate `BR-*` for week 4):** _[Write each as their policy, not as software behavior.]_
+**Rules heard (candidate `BR-*` for `business-rules.md`):** _[Write each as their policy, not as software behavior.]_
 
 ## 6. What already works
 
@@ -233,9 +233,9 @@ _File everything within 24 hours, while you still remember why each answer matte
 |---|---|
 | 1, 2 | [project-glossary.md](project-glossary.md), and Background in [vision-and-scope.md](vision-and-scope.md) |
 | 3 | Business Opportunity, Objectives, and Success Metrics in [vision-and-scope.md](vision-and-scope.md) |
-| 4, 6 | Background and the process flow in [vision-and-scope.md](vision-and-scope.md); use cases in week 4 |
-| 5 | Business rules catalog, week 4 |
-| 7, 9, 10 | Quality attributes, constraints, and external interfaces in the specification, week 4 |
+| 4, 6 | Background and the process flow in [vision-and-scope.md](vision-and-scope.md); then [use-cases.md](use-cases.md) |
+| 5 | [business-rules.md](business-rules.md) |
+| 7, 9, 10 | Quality attributes, constraints, and external interfaces in [software-requirements-specification.md](software-requirements-specification.md) |
 | 8, 12 | Stakeholder Profiles in [vision-and-scope.md](vision-and-scope.md) |
 | 8, 11 | Risks (`RI-<slug>`), business assumptions (`BAS-<slug>`) and business dependencies (`BDE-<slug>`) in [vision-and-scope.md](vision-and-scope.md) |
 | 14 | Scope and the vision statement in [vision-and-scope.md](vision-and-scope.md) |
