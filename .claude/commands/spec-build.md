@@ -7,7 +7,7 @@ argument-hint: [all | main | a document, an area, or an identifier]  (for exampl
 
 Code has a compiler. Your documents do not, so a rule renamed in one file stays wrong in the four files that cite it until someone builds from the wrong one. This command is the substitute: **a written list of how your documents relate, and an agent that works through it after an edit.**
 
-Run it before every pull request that changes `docs/`, and with `all` before each checkpoint.
+Run it before every pull request that changes `docs/`, and with `all` before each milestone.
 
 **It checks documents against documents.** Whether the code does what they say is a different question, answered by tests and code review.
 

@@ -1,134 +1,93 @@
-# Course templates
+# Templates for building software with a coding agent
 
-Blank templates for the documents your team writes this semester, for **COSC 40943, Software Engineering**, and the senior design sequence it starts.
+Requirements, design, and traceability templates, plus an agent charter and three commands, for teams that build software with a coding agent. The order is always the same: **the specification first, then the design, then the code**, and a person reviews each step.
 
-## Get them into your repository
+They were written for COSC 40943, the software engineering and senior design course at TCU. Use them in any course or project. The [method](https://washingtonwei.github.io/cosc-40943/method/) explains the thinking behind them. **If you are taking COSC 40943,** the [schedule](https://washingtonwei.github.io/cosc-40943/schedule/) says when each document is due.
 
-These files belong in your **team repository**, next to your code. That is not a filing preference. Your AI teammate reads your repository and nothing else, so a specification that lives in Google Drive is a specification your agent cannot use.
+## Set up
 
-Clone this repository somewhere outside your project, then copy the folder you need into `docs/`:
+These files belong in your **project repository**, next to your code. Your agent reads your repository and nothing else, so a specification that lives in Google Drive is a specification your agent cannot use.
+
+Clone this repository beside your project, then copy everything in once:
 
 ```bash
 git clone https://github.com/tcu-cosc-40943/course-templates.git
-cd your-team-repo
-mkdir -p docs
-cp -r ../course-templates/requirements docs/
-cp ../course-templates/traceability.md docs/
-cp -r ../course-templates/design docs/
+cd your-project
+mkdir -p docs .github .claude/commands
+cp -rn ../course-templates/requirements ../course-templates/design ../course-templates/traceability.md docs/
+cp -n ../course-templates/.github/PULL_REQUEST_TEMPLATE.md .github/
+cp -n ../course-templates/.claude/commands/*.md .claude/commands/
+cp -n ../course-templates/agent-charter/*.md .
 ```
 
-That gives you `docs/requirements/` with all seven files, `docs/traceability.md`, and `docs/design/`. On Windows, copy them in File Explorer if you prefer. Then commit them on a branch and open a pull request, the same way as any other change.
+The `-n` keeps any file you already have. On Windows, run this in Git Bash, or copy the files in File Explorer. Commit them on a branch and open a pull request, like any other change.
 
-Do not fork this repository. You are copying files into your own project, not tracking this one.
+Do not fork this repository. You are copying files into your own project, not tracking this one. To pick up a later fix, pull your clone and copy the file you want.
+
+## What to do, in order
+
+| When | What you write | Start from |
+|---|---|---|
+| **Right after setup** | Your agent charter: what the product is, how to run it, what the agent must not do | `AGENTS.md` |
+| **Before you meet your client** | Your questions, and later the record of the answers | `client-interview-guide.md` |
+| **After the first meeting** | Why the project exists, its vocabulary, and what you still do not know | `vision-and-scope.md`, `project-glossary.md`, `OPEN-ISSUES.md` |
+| **Once the scope is agreed** | What the system must do, and the links between the documents | `use-cases.md`, `business-rules.md`, `software-requirements-specification.md`, `traceability.md` |
+| **Before any code** | The map of the whole system, broad and shallow | `architectural-design.md` |
+| **Your first feature** (the *proving slice*) | Your riskiest use case, designed and built end to end, to prove the architecture | `/design`, then `/implement` |
+| **Every feature after it** | Specification, design, code, each reviewed before the next | `use-cases.md`, `/design`, `/implement` |
+| **Before any pull request that changes `docs/`** | Nothing new: check that the documents still agree | `/spec-build` |
 
 ## What is here
 
 ### `agent-charter/`
-
-**Week 2**, before your agent writes any code:
 
 | File | What it holds |
 |---|---|
 | `AGENTS.md` | Your agent charter: what the product is, how to run and test it, the order your team builds in (specification, design, code), and what the agent must not do |
 | `CLAUDE.md` | One line, `@AGENTS.md`, so Claude Code reads the same file as every other agent |
 
-Your agent reads the charter at the start of every session. The templates and commands below say how to do each step; the charter is what tells the agent that the steps are required, and in what order. Without it, "add a waitlist" can go straight to code.
+Both go in your repository's **root**, not in `docs/`. Your agent reads the charter at the start of every session. The templates and commands say how to do each step; the charter is what tells the agent that the steps are required, and in what order. Without it, "add a waitlist" can go straight to code.
 
-Copy both files into your repository's **root**, not into `docs/`:
+**If you already have a charter,** paste the template's **How we build** section into it.
 
-```bash
-git -C ../course-templates pull
-cp ../course-templates/agent-charter/AGENTS.md ../course-templates/agent-charter/CLAUDE.md .
-```
-
-**If your team already has either file, do not run that `cp`; it would replace yours.** Open the template instead, and paste its **How we build** section into your own charter.
-
-Then fill in the blanks and delete the italic instructions. This is the one template whose instructions you delete right away, because the agent rereads the whole file every session. Keep it to about a page, and add a line when the agent gets something wrong because nobody told it. [Onboarding the AI teammate](https://washingtonwei.github.io/cosc-40943/modules/ai-augmented-team/#412-onboarding-the-ai-teammate) explains what belongs in it.
+Fill in the blanks and delete the italic instructions. This is the one template whose instructions you delete right away, because the agent rereads the whole file every session. Keep it to about a page, and add a line when the agent gets something wrong because nobody told it. [Onboarding the AI teammate](https://washingtonwei.github.io/cosc-40943/modules/ai-augmented-team/#412-onboarding-the-ai-teammate) explains what belongs in it.
 
 **The charter is a request, not a lock.** An agent can still skip a step. Your teammate's review is what stops the change, so require an approval before anything merges into `main`.
 
 ### `requirements/`
 
-**Before your first client meeting**, this one:
-
 | File | What it holds |
 |---|---|
 | `client-interview-guide.md` | Your question script for a client meeting, and the record of what was said in it |
-
-Work it with your agent before you walk in, take it into the meeting on the scribe's laptop, and commit it the same day. Copy it once per meeting as `client-interview-YYYY-MM-DD.md`, so the template stays blank for the next one.
-
-**Week 3**, start these three:
-
-| File | What it holds |
-|---|---|
 | `vision-and-scope.md` | Why the project exists, what success looks like, who the stakeholders are, and where the line falls between in scope and out |
 | `project-glossary.md` | The project's vocabulary, one word per concept |
 | `OPEN-ISSUES.md` | Every question you cannot answer yet, and who can answer it |
-
-**Week 4**, these three:
-
-| File | What it holds |
-|---|---|
 | `use-cases.md` | One goal per use case, written as the dialogue between actor and system, including the paths where it fails |
 | `business-rules.md` | The policies, regulations, and formulas your client's business already has |
 | `software-requirements-specification.md` | Quality attributes, interfaces, data, constraints, and links to everything above |
 
-Copy all of them now. You will not need the week-4 files yet, and reading their instructions before your client meeting is not wasted time.
+Work the interview guide with your agent before you walk in, take it into the meeting, and commit it the same day. Copy it once per meeting as `client-interview-YYYY-MM-DD.md`, so the template stays blank for the next one.
 
 ### `traceability.md`
 
-**Week 4**, alongside the three above. It holds the links between the documents: feature to use case area, and business rule to what enforces it. It goes in `docs/`, not `docs/requirements/`, because from week 8 it also maps design, code, and tests. If you already copied `requirements/`, copy this one file now.
-
-**Week 8:** section 3 is now drafted: one row per use case and FR, with Build, Verify, and **Release**, your release plan, due at Checkpoint 2. Your copy already holds your first two tables, so paste section 3 into it rather than copying the file again.
+The links between the documents: feature to use case area, business rule to what enforces it, and one row per use case and FR with its design, code, tests, and **Release**, your release plan. It goes in `docs/`, not `docs/requirements/`, because it also maps design, code, and tests.
 
 ### `design/`
 
-**Week 6**, for Checkpoint 1:
-
 | File | What it holds |
 |---|---|
-| `architectural-design.md` | Your architecture-of-record: every use case area, component, and external system named, the requirements that shape the system, and the decisions that are expensive to change |
-
-Each section says which checkpoint it is due at; leave the later ones as they are. If you cloned this repository earlier in the term, update your clone first, then copy the folder:
-
-```bash
-git -C ../course-templates pull
-mkdir -p docs/design
-cp ../course-templates/design/architectural-design.md docs/design/
-```
-
-The filled-in example is [Project Pulse's architecture-of-record](https://github.com/Washingtonwei/project-pulse/blob/main/docs/design/architectural-design.md).
-
-**Week 7**, for your proving slice:
-
-| File | What it holds |
-|---|---|
+| `architectural-design.md` | Your architecture-of-record: every use case area, component, and external system named, the requirements that shape the system, and the decisions that are expensive to change. Each section says when to write it |
 | `design-of-record.md` | How one use case area's use cases will be built: the sequence diagrams, the API contract, the key decisions and what they rejected, and the tests that will prove each flow. One per area, written before the code and approved by pull request |
 
-Copy it once per use case area, named for the lowercase area code, so your proving slice's area gets the first one:
-
-```bash
-git -C ../course-templates pull
-cp ../course-templates/design/design-of-record.md docs/design/eva.md   # your area code, not eva
-```
-
-The template's header gives the order to write it in (sketch it yourselves, then the agent drafts, then compare) and ends with the questions test, which goes in your pull request. The filled-in example is [Project Pulse's `not.md`](https://github.com/Washingtonwei/project-pulse/blob/main/docs/design/not.md).
+`/design` writes one design from `design-of-record.md` for each use case area, named for the lowercase area code (`docs/design/eva.md` for `UC-EVA-*`). It ends with the questions test, which goes in your pull request. Filled-in examples: Project Pulse's [architecture-of-record](https://github.com/Washingtonwei/project-pulse/blob/main/docs/design/architectural-design.md) and its [`not.md`](https://github.com/Washingtonwei/project-pulse/blob/main/docs/design/not.md).
 
 ### `.github/`
-
-**Week 8**, before your first implementation pull request:
 
 | File | What it holds |
 |---|---|
 | `PULL_REQUEST_TEMPLATE.md` | The description every pull request starts from, whether it changes code, the specification, or a design: why, what changed, how it was verified and what was not, and where your reviewer should focus |
 
-GitHub fills a new pull request's description from this file once it is on your default branch:
-
-```bash
-git -C ../course-templates pull
-mkdir -p .github
-cp ../course-templates/.github/PULL_REQUEST_TEMPLATE.md .github/
-```
+GitHub fills a new pull request's description from this file once it is on your default branch.
 
 The comments in the template list what counts as evidence for code, for a specification change, and for a design (where the questions test goes under How it was verified, in a collapsed `<details>` block). They do not appear in the posted description, so the description stays four short sections. Fill in **Not verified** on every pull request: an honest answer tells your reviewer where the risk is, and it is not held against you.
 
@@ -136,29 +95,15 @@ The comments in the template list what counts as evidence for code, for a specif
 
 ### `.claude/commands/`
 
-**Week 10**, for your proving slice and every use case after it:
-
 | File | What it holds |
 |---|---|
 | `design.md` | `/design <UC-ID>`, or a non-use-case FR or subsystem in place of the use case: the agent reads the use case, its rules, your architecture-of-record, and the existing code, drafts the area's design-of-record from the template, lists what it had to assume, and stops before any code |
-| `spec-build.md` | `/spec-build`, before any pull request that changes `docs/`, or `/spec-build all` before a checkpoint: the agent checks your documents against a written list of consistency rules, reports what disagrees, and stops; it edits only the fixes you choose |
+| `spec-build.md` | `/spec-build`, before any pull request that changes `docs/`, or `/spec-build all` before a milestone: the agent checks your documents against a written list of consistency rules, reports what disagrees, and stops; it edits only the fixes you choose |
 | `implement.md` | `/implement <UC-ID>`, or the same FR or subsystem handle: the agent builds a merged design on a branch (any refactor first, then the trunk, then the leaves), writes a test for every row of the design's test list, checks the diff against your crosscutting concepts, and drafts the pull request |
 
-Copy them into your repository's root and merge them by pull request. Claude Code then runs them as slash commands:
+Claude Code runs them as slash commands. Each stops for a person where judgment goes in: `/spec-build` after its report, `/design` when you accept the draft's shape, `/implement` before a refactor the design did not name and after the trunk commit. None of them approves its own work; a teammate reviews and merges the pull request. Run each in a fresh session. On Copilot CLI, follow the files' phases by hand, as a checklist. They work on code that is already built, too: [Five workflows, one matrix](#five-workflows-one-matrix) shows how.
 
-```bash
-git -C ../course-templates pull
-mkdir -p .claude/commands
-cp ../course-templates/.claude/commands/design.md ../course-templates/.claude/commands/implement.md ../course-templates/.claude/commands/spec-build.md .claude/commands/
-```
-
-If your team already has `/design` and `/implement`, copy only `spec-build.md`, so you do not overwrite your own changes to the other two.
-
-Each stops for a person where judgment goes in: `/spec-build` after its report, `/design` when you accept the draft's shape, `/implement` before a refactor the design did not name and after the trunk commit. None of them approves its own work; a teammate reviews and merges the pull request. Run each in a fresh session. On Copilot CLI, follow the files' phases by hand, as a checklist. They work on code that is already built, too: [Five workflows, one matrix](#five-workflows-one-matrix) shows how.
-
-**Customize them.** Once copied, they are your team's files: change them by pull request to fit your paths, stack, test commands, and the checks your reviews keep catching. Keep the stops for a person. How they work in studio: [week 10](https://washingtonwei.github.io/cosc-40943/studio/#week-10-oct-28-and-30-catch-up-on-your-proving-slice).
-
-More folders arrive as the course reaches them.
+**Customize them.** Once copied, they are your team's files: change them by pull request to fit your paths, stack, test commands, and the checks your reviews keep catching. Keep the stops for a person.
 
 ## How to work them
 
@@ -185,6 +130,8 @@ Ask: **does a design-of-record cover this use case, and does its behavior change
 | Legacy + change | built but never designed, and you want to change it | specification, `/design` (today's design first, then the change), `/implement` |
 
 The order never changes: **the specification first, then the design, then the code.** Each step is its own pull request, so each gets its own review, and "merged" means a teammate who did not write it reviewed it and merged it into `main`.
+
+A **bug fix** needs no `/design`. If a use case or business rule already says what should happen, fix the code, add a test that would have caught it, and cite the identifier. If none does, fix the specification first.
 
 ### Three words in the Design column
 
@@ -256,12 +203,22 @@ An as-built design describes the code, because a design-of-record must be true: 
 - **The code does something the specification never mentions.** Often the code is right and the specification forgot it, so the specification catches up.
 - **The code contradicts the specification, or skips part of it.** The specification wins. The design describes the code honestly and flags the gap, and your team decides whether to fix it now (legacy + change) or record it in `OPEN-ISSUES.md`. Never rewrite the specification to match buggy code: that hides the bug.
 
+## Checking the documents against the code
+
+`/spec-build` checks the documents against each other. It does not read your code, and code drifts from its documents too, especially when people edit it by hand. Before each milestone, ask your agent, in a fresh session:
+
+> For each use case marked Built in `docs/traceability.md`, compare the use case, its business rules, its design, and the code. List every place where they disagree, with the file and line on both sides. Do not change anything, and do not decide which side is right.
+
+Then your team decides, one item at a time: fix the code, fix the document, or record the question in `OPEN-ISSUES.md`.
+
 ## The standard these follow
 
-Structure and identifier conventions come from [Project Pulse's own `docs/requirements/`](https://github.com/Washingtonwei/project-pulse/tree/main/docs/requirements), the running example for this course. When you want to see what a filled-in version looks like, read that folder.
+Structure and identifier conventions come from [Project Pulse's own `docs/requirements/`](https://github.com/Washingtonwei/project-pulse/tree/main/docs/requirements), a deployed web application built this way. When you want to see what a filled-in version looks like, read that folder.
 
 ## Corrections
 
-These templates get fixed during the semester. Check back here, or watch the repository, before starting a new section. If an instruction is wrong or unclear, open an issue.
+If an instruction is wrong or unclear, open an issue. These templates get fixed as people use them.
 
-Course site: <https://washingtonwei.github.io/cosc-40943/>
+## License
+
+[Apache License 2.0](LICENSE). Copyright 2026 Bingyang Wei. Use them, change them, and teach with them.

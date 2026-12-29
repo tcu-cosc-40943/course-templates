@@ -9,7 +9,7 @@
 
 _**How to use this template.** Instructions appear in italic square brackets. Fill in underneath them and leave them in place until the document is stable._
 
-_**What a use case is.** One goal a user can accomplish with your system, written as the dialogue between the actor and the system, including what happens when it goes wrong. It is the unit of work in this course: one use case becomes one issue, one branch, one pull request, and one set of tests._
+_**What a use case is.** One goal a user can accomplish with your system, written as the dialogue between the actor and the system, including what happens when it goes wrong. It is the unit of work: one use case becomes one issue, usually three pull requests (specification, design, code), and one set of tests._
 
 _**Why the use case and not the user story.** You will meet user stories in industry, and they are a good planning tool: "As a student, I want to submit my report so that I get credit." A story is deliberately under-specified, because it is a **placeholder for a conversation** that happens later, between people. That is exactly the wrong property when the thing building your code is an agent that will implement precisely what the specification says and never ask what you meant. Use stories to plan and prioritize. Build against use cases._
 
@@ -23,7 +23,7 @@ _Pick your own area codes from your project's feature areas, three or four lette
 
 _**Never renumber, rename, or repoint an identifier.** Moving a use case between areas would change its identifier, so put it in the right area the first time, and if you get it wrong, leave it. An identifier is an address, not a description._
 
-_Within one use case, `PRE-1`, `POST-1`, and the step numbers are local and may be renumbered freely, because nothing outside the use case cites them._
+_`PRE-1`, `POST-1`, steps, and extensions are numbered within one use case, and those numbers may change. But designs, tests, and `traceability.md` cite step and extension numbers, so check those citations after you renumber (`/spec-build` does this)._
 
 ## Revision History
 
