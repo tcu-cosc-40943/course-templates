@@ -36,6 +36,7 @@ The specification comes first, then the design, then the code. **Before you chan
 - **Each step is its own pull request,** reviewed and merged by a teammate who did not write it before the next step begins. A small feature may use one pull request with a commit for each step, if each is reviewed before the next begins.
 - **If an earlier step is missing, do not write the code.** Say which step is missing and offer to start there. For a new feature, that means asking what the client wants and drafting the use case.
 - **Run `/spec-build` before any pull request that changes `docs/`.**
+- **Pull request descriptions follow `.github/PULL_REQUEST_TEMPLATE.md`:** at most three lines per section, and never restate the diff. A design's questions-test list goes in a collapsed `<details>` block, outside that limit.
 - **If you cannot run these commands,** read the file with that name in `.claude/commands/` and follow its steps.
 
 ## How we work with you
