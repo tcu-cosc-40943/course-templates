@@ -4,6 +4,8 @@ Requirements, design, and traceability templates, an agent charter, and three co
 
 They come from COSC 40943, the software engineering course at TCU, but you can use them in any course or project. The [method](https://washingtonwei.github.io/cosc-40943/method/) explains the thinking, and [our paper](#cite-this-work) reports on the course. **Taking COSC 40943?** Due dates are on the [schedule](https://washingtonwei.github.io/cosc-40943/schedule/).
 
+![How the files and commands fit together. AGENTS.md tells the agent the order. The specification templates lead to a design through /design, and the design leads to code and tests through /implement. Each step is a pull request that a person reviews, and then the next feature starts. traceability.md links every use case to its design, code, and tests, and /spec-build checks that the documents agree.](images/overview.svg)
+
 ## Set up
 
 Your agent reads your repository and nothing else, so these files belong there, next to your code. Clone this repository beside your project and copy everything in once:
