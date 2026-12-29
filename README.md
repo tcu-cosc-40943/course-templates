@@ -223,13 +223,14 @@ If an instruction is wrong or unclear, open an issue. These templates get fixed 
 
 If these templates help your course, project, or research, please cite the paper:
 
-> B. Wei and H. Nguyen, "Redesigning a Software Engineering Course Around Coding Agents: An Experience Report," in *Proceedings of the IEEE/ACM 49th International Conference on Software Engineering: Software Engineering Education and Training (ICSE-SEET '27)*, 2027, to appear.
+> B. Wei and H. Nguyen, "Redesigning a Software Engineering Course Around Coding Agents: An Experience Report," in *Proceedings of the IEEE/ACM 49th International Conference on Software Engineering: Software Engineering Education and Training ([ICSE-SEET '27](https://conf.researchr.org/track/icse-2027/icse-2027-software-engineering-education-and-training--seet-))*, Dublin, Ireland, 2027, to appear.
 
 ```bibtex
 @inproceedings{wei2027redesigning,
   author    = {Wei, Bingyang and Nguyen, Hiep},
   title     = {Redesigning a Software Engineering Course Around Coding Agents: An Experience Report},
   booktitle = {Proceedings of the IEEE/ACM 49th International Conference on Software Engineering: Software Engineering Education and Training (ICSE-SEET '27)},
+  address   = {Dublin, Ireland},
   year      = {2027},
   note      = {To appear}
 }
