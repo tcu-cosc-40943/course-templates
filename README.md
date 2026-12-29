@@ -23,6 +23,30 @@ Do not fork this repository. You are copying files into your own project, not tr
 
 ## What is here
 
+### `agent-charter/`
+
+**Week 2**, before your agent writes any code:
+
+| File | What it holds |
+|---|---|
+| `AGENTS.md` | Your agent charter: what the product is, how to run and test it, the order your team builds in (specification, design, code), and what the agent must not do |
+| `CLAUDE.md` | One line, `@AGENTS.md`, so Claude Code reads the same file as every other agent |
+
+Your agent reads the charter at the start of every session. The templates and commands below say how to do each step; the charter is what tells the agent that the steps are required, and in what order. Without it, "add a waitlist" can go straight to code.
+
+Copy both files into your repository's **root**, not into `docs/`:
+
+```bash
+git -C ../course-templates pull
+cp ../course-templates/agent-charter/AGENTS.md ../course-templates/agent-charter/CLAUDE.md .
+```
+
+**If your team already has either file, do not run that `cp`; it would replace yours.** Open the template instead, and paste its **How we build** section into your own charter.
+
+Then fill in the blanks and delete the italic instructions. This is the one template whose instructions you delete right away, because the agent rereads the whole file every session. Keep it to about a page, and add a line when the agent gets something wrong because nobody told it. [Onboarding the AI teammate](https://washingtonwei.github.io/cosc-40943/modules/ai-augmented-team/#412-onboarding-the-ai-teammate) explains what belongs in it.
+
+**The charter is a request, not a lock.** An agent can still skip a step. Your teammate's review is what stops the change, so require an approval before anything merges into `main`.
+
 ### `requirements/`
 
 **Before your first client meeting**, this one:
@@ -108,7 +132,7 @@ cp ../course-templates/.github/PULL_REQUEST_TEMPLATE.md .github/
 
 The comments in the template list what counts as evidence for code, for a specification change, and for a design (where the questions test goes under How it was verified, in a collapsed `<details>` block). They do not appear in the posted description, so the description stays four short sections. Fill in **Not verified** on every pull request: an honest answer tells your reviewer where the risk is, and it is not held against you.
 
-**Keep it to one screen.** If the description will not fit, the pull request does more than one thing; split it. If your agent drafts the description, add this line to your `CLAUDE.md`: "Pull request descriptions follow `.github/PULL_REQUEST_TEMPLATE.md`: at most three lines per section (a design's questions-test list goes in a collapsed `<details>` block, outside the cap), and never restate the diff."
+**Keep it to one screen.** If the description will not fit, the pull request does more than one thing; split it. If your agent drafts the description, add this line to your charter (`AGENTS.md`): "Pull request descriptions follow `.github/PULL_REQUEST_TEMPLATE.md`: at most three lines per section (a design's questions-test list goes in a collapsed `<details>` block, outside the cap), and never restate the diff."
 
 ### `.claude/commands/`
 
@@ -138,7 +162,7 @@ More folders arrive as the course reaches them.
 
 ## How to work them
 
-Each file opens with instructions in italic square brackets: what the section is for, how to produce it, a worked example, and a checklist. Fill in underneath the instruction and **leave the instructions in place** until the document is finished. They are context for your teammates and for your agent on every later pass, not scaffolding for the first one.
+Each file opens with instructions in italic square brackets: what the section is for, how to produce it, a worked example, and a checklist. Fill in underneath the instruction and **leave the instructions in place** until the document is finished (the agent charter is the one exception). They are context for your teammates and for your agent on every later pass, not scaffolding for the first one.
 
 Hand your agent the template, your one-page client brief, and your meeting notes, and give it a role: "You are an experienced business analyst. Using the instructions in this template, draft section X, and list every question you cannot answer from what I gave you." Its list of unanswered questions is the most useful thing it will produce. Those go in `OPEN-ISSUES.md` and become the agenda for your next client meeting.
 
