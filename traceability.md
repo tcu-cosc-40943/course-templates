@@ -15,7 +15,7 @@ _**Why it exists before any code does.** The question it answers early is "did w
 
 _**It grows.** The first two tables are filled in with your requirements. The third starts before you build, and links each use case to its design, code, and tests and carries your release plan._
 
-_**Run the checks by hand this week.** Each table below ends with its checks. They are cheap, and they fail loudly. Hand the whole file to your agent and ask it to run them, then verify what it tells you, because a check reported as passing by the thing that also wrote the table is not evidence._
+_**Run the checks whenever a table changes.** Each table below ends with its checks. They are cheap, and they fail loudly. Hand the whole file to your agent and ask it to run them, then verify what it tells you, because a check reported as passing by the thing that also wrote the table is not evidence._
 
 ---
 
@@ -102,7 +102,7 @@ _A specification change can also go in the design pull request as its first comm
 
 _**Release** is your **release plan**: the release the row's code ships in. It tracks the build only; a shipped row with missing tests keeps its Release, and the gap shows in Verify. Use `v0.1.0` (your first working slice), `v0.2.0` (the next release), `v1.0.0` (your MVP), a name for whatever comes after it (such as `Spring`), or `Out`. Every row has one by the time your first slice works; an empty cell is work nobody planned. Place rows by risk first, then by what your client needs first, then by dependency, and change a Release cell only by pull request, saying why. Your client's agreement on scope by feature stays in vision and scope's MVP Scope section; this column carries it down to use cases. How to forecast from it: [Requirements Traceability](https://washingtonwei.github.io/cosc-40943/modules/traceability/#47-from-estimates-to-a-release-plan)._
 
-_Worked example, from Project Pulse, which numbers its releases from its own tags:]_
+_Worked example, based on Project Pulse, with the two reminder rows shown as they stood before the reminders were built, so you can see rows at different stages. Project Pulse numbers its releases from its own tags:]_
 
 | Use case or FR | Build | Verify | Release | Design | Code | Tests |
 |---|---|---|---|---|---|---|
